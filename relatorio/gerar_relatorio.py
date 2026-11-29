@@ -356,7 +356,7 @@ TABELA(["Critério", "BERTimbau (fine-tuning)", "MariTalk / Sabiá-4 (zero-shot)
      "primeiros trabalhos"],
     ["Usa as notas do corpus?", "sim (treino)", "não (só as instruções)", "sim (treino)"],
     ["Explica a nota?", "não", "sim: justificativa e sugestões", "não"],
-    ["Limite de entrada", f"{MAX_LEN} *tokens* (trunca)", "contexto longo (não trunca)", "nenhum"],
+    ["Limite de entrada", f"{MAX_LEN} *tokens* (trunca)", "nenhuma redação excedeu o contexto", "nenhum"],
     ["Custo", f"treino de {br(BT['duracao_treino_s'] / 60, 1) if BT else '~10'} min em GPU gratuita; "
      "inferência local", f"{rs(MT['custo_estimado_rs'])} para {MT['ok']} redações "
      f"(R$ {br(MT['custo_estimado_rs'] / MT['ok'], 4)} cada)",
@@ -373,8 +373,9 @@ P("Alternativas consideradas e descartadas: o BERT multilíngue (inferior ao BER
 H1("4. Metodologia")
 H2("4.1 Dados")
 d = EST
-P(f"Usamos o **Extended Essay-BR** (Marinho, Anchiêta e Moura, 2022), com {d['corpus_total']} redações do "
-  f"ENEM corrigidas por especialistas nas cinco competências, em {d['temas']['treino']} temas, "
+P(f"Usamos o **Extended Essay-BR** (Marinho, Anchiêta e Moura, 2022), com {d['corpus_total']} redações no "
+  f"modelo do ENEM, corrigidas por especialistas segundo os critérios das cinco competências, em "
+  f"{d['temas']['treino']} temas, "
   "distribuído sob licença MIT (versão fixada no *commit* `7f0ea9c` do repositório dos autores). Os splits "
   "oficiais foram reproduzidos com o próprio procedimento dos autores (70/15/15, semente 230): "
   f"{d['splits_oficiais']['train']}/{d['splits_oficiais']['dev']}/{d['splits_oficiais']['test']} redações.")
@@ -423,7 +424,7 @@ if BT:
       "épocas seguintes a perda no dev voltou a subir, sinal de sobreajuste, e por isso o modelo final é o "
       "*checkpoint* dessa época, não o da última.")
     TABELA(["Época", "Perda dev", "QWK médio", "MAE médio"] + [f"QWK C{k}" for k in range(1, 6)], linhas,
-           [1.3, 1.8, 1.8, 1.8] + [1.86] * 5, "Métricas do BERTimbau no conjunto de desenvolvimento por época.")
+           [1.6, 1.8, 1.8, 1.8] + [1.8] * 5, "Métricas do BERTimbau no conjunto de desenvolvimento por época.")
     FIGURA("bertimbau_treino.png", "Curvas de treino do BERTimbau: perda e QWK médio no dev por época.", 14)
 H2("4.3 MariTalk: prompt e validação")
 P(f"O Sabiá-4 foi chamado pela API da Maritaca com o SDK `openai`, temperatura {br(TEMPERATURA, 0)} (para "
@@ -433,11 +434,16 @@ P(f"O Sabiá-4 foi chamado pela API da Maritaca com o SDK `openai`, temperatura 
   "**validada no código**: JSON válido, cinco notas presentes, cada uma em {0, 40, …, 200}. O total é sempre "
   "**recalculado** pela soma, sem confiar no modelo. Respostas inválidas ou erros temporários geram até três "
   "novas tentativas, com espera exponencial no erro 429 (limite de requisições). Cada resposta válida é guardada "
-  "em disco (*cache*), de modo que a mesma redação nunca é cobrada duas vezes.")
-P(f"Antes do lote, um piloto com 5 redações estimou o custo do teste inteiro, que coube no orçamento. No lote, "
-  f"as {MT['n']} redações de teste foram corrigidas com **{MT['falhas']} falhas** (taxa {pct(MT['taxa_falha'])}), "
-  f"{MT['tokens_entrada']:,} *tokens* de entrada e {MT['tokens_saida']:,} de saída".replace(",", ".")
-  + f", custo total de **{rs(MT['custo_estimado_rs'])}** (R$ 5 e R$ 20 por milhão de *tokens* de entrada e saída).")
+  "em disco (*cache*), de modo que a mesma redação nunca é cobrada duas vezes. As novas tentativas usam "
+  "temperatura 0,3, para que a repetição não devolva a mesma resposta inválida.")
+milhar = lambda x: f"{x:,}".replace(",", ".")  # noqa: E731
+P(f"Antes do lote, um piloto com 5 redações, sem o modo JSON, estimou o custo do teste inteiro, que coube no "
+  f"orçamento. No lote, as {MT['n']} redações de teste foram corrigidas com **{MT['falhas']} falhas** (taxa "
+  f"{pct(MT['taxa_falha'])}), {milhar(MT['tokens_entrada'])} *tokens* de entrada e {milhar(MT['tokens_saida'])} de "
+  f"saída, custo total de **{rs(MT['custo_estimado_rs'])}** (R$ 5 e R$ 20 por milhão de *tokens* de entrada e "
+  "saída). Uma única redação de teste (`essay_03378`) teve a resposta reaproveitada do piloto, obtida numa nova "
+  "tentativa, com temperatura 0,3 e sem o modo JSON; todas as outras foram corrigidas com temperatura 0 e modo "
+  "JSON.")
 H2("4.4 Baselines")
 P(f"O TF-IDF + Ridge foi treinado no treino e o α foi escolhido entre "
   f"{', '.join(br(x['alpha'], 2).rstrip('0').rstrip(',') for x in BASE['tfidf']['busca_alpha_dev'])} pelo QWK "
@@ -452,6 +458,8 @@ P(f"Um único script (`src/avaliacao.py`) lê as previsões de todos os modelos,
   "das redações de teste, as mesmas para todos os modelos, o que permite comparação pareada). A análise "
   "(`src/analise.py`) calcula o viés, os maiores erros, o efeito do tamanho e as limitações.")
 H2("4.6 Reprodutibilidade")
+P(f"A Tabela {proxima_tab()} reúne o necessário para reproduzir os resultados; o `README.md` do repositório "
+  "detalha a instalação e a ordem de execução.")
 vers = BT["versoes"] if BT else {}
 TABELA(["Item", "Valor"], [
     ["Corpus", "Extended Essay-BR, *commit* `7f0ea9c` (lplnufpi/essay-br)"],
@@ -496,7 +504,8 @@ P(f"Pelo QWK médio, a ordem é: {lista_ranking()}. O intervalo de confiança de
   + (f", e ele supera o {NOME[ranking[1]]} em {pct(par(melhor, ranking[1]), 0)} das reamostras *bootstrap*"
      if len(ranking) > 1 else "") + ". "
   f"No total, o maior QWK é do {NOME[max(reais, key=qwk_total.get)]} ({br(max(qwk_total[r] for r in reais))}) "
-  f"e o menor MAE, do {NOME[min(MODELOS, key=mae_total.get)]} ({br(min(mae_total.values()), 1)} pontos).")
+  f"e o menor MAE, do {NOME[min(MODELOS, key=mae_total.get)]} ({br(min(mae_total.values()), 1)} pontos). "
+  f"A Figura {proximo_fig()} mostra o QWK de cada modelo por competência.")
 P(f"**O MAE sozinho engana.** O baseline trivial, que nunca distingue uma redação da outra (QWK = 0), tem MAE "
   f"médio de {br(mae_medio['trivial'], 1)} pontos por competência e acerta dentro de ±80 em "
   f"{pct(acc_tol['trivial'])} dos casos, porque as notas se concentram em 120 e 160. Pelo MAE, ele seria melhor que "
@@ -537,7 +546,8 @@ P("O viés médio esconde um padrão de **regressão à média**: por faixa da n
   "Os modelos supervisionados puxam as notas extremas para o centro (o desvio-padrão do total previsto é "
   + ", ".join(f"{br(V[mo]['total']['desvio_prev'], 0)} no {NOME[mo]}" for mo in reais if mo != "maritalk")
   + f", contra {br(V['tfidf']['total']['desvio_real'], 0)} no real), efeito típico da regressão com erro "
-  "quadrático em dados concentrados no meio da escala. O MariTalk também comprime, mas desloca tudo para baixo.")
+  "quadrático em dados concentrados no meio da escala. O MariTalk também comprime, mas desloca tudo para baixo. "
+  f"A Figura {proximo_fig()} mostra esse efeito: as nuvens de pontos ficam mais \"achatadas\" que a diagonal.")
 FIGURA("real_vs_previsto_total.png", "Nota total real × prevista no teste (pontos com pequeno deslocamento "
        "aleatório para mostrar a densidade; a diagonal é o acerto perfeito).", 16)
 H2("5.4 Maiores erros")
@@ -547,7 +557,7 @@ P(f"Lemos as redações com maior erro na nota total de cada modelo (lista compl
   f"Dois padrões se destacam:")
 B(f"**Redações anuladas.** O teste tem {z['n_real_zero']} redações com nota 0 em todas as competências, "
   "provavelmente anuladas (fuga ao tema, texto insuficiente ou outro motivo que o corpus não informa). Elas "
-  "parecem redações comuns, com 4 ou 5 parágrafos e mais de 160 palavras, e **nenhum modelo acerta o zero** em "
+  "parecem redações comuns, com 3 a 5 parágrafos e mais de 160 palavras, e **nenhum modelo acerta o zero** em "
   "nenhuma delas: as notas médias previstas são "
   + ", ".join(f"{br(ZERO[mo]['media_prevista_nos_zeros'], 0)} ({NOME[mo]})" for mo in reais)
   + ". Os maiores erros do TF-IDF"
@@ -708,7 +718,8 @@ P("O repositório contém o código completo, com instruções de instalação e
   "mostra as cinco notas, o total, as justificativas e sugestões do MariTalk e uma tabela de comparação. O "
   "BERTimbau é carregado uma única vez (`st.cache_resource`); a chave da API é lida de variável de ambiente ou "
   "de `st.secrets`, nunca do código; e falhas da API aparecem como mensagem sem interromper o app. Os testes "
-  "automáticos (`python -m pytest`) cobrem o avaliador, o módulo do MariTalk (sem chamadas pagas) e a interface.")
+  "automáticos (`python -m pytest`) cobrem o avaliador, o módulo do MariTalk (sem chamadas pagas) e a interface. "
+  f"A Tabela {proxima_tab()} lista os principais arquivos.")
 TABELA(["Arquivo", "Função"], [
     ["`src/dados.py`", "download do corpus, splits oficiais, limpeza e estatísticas"],
     ["`notebooks/02_bertimbau.ipynb`, `src/bertimbau.py`", "*fine-tuning* (Colab) e `predict(texto)`"],

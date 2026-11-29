@@ -137,7 +137,7 @@ def fala(quem, minutos, texto):
     roteiro.append((num[0], quem, minutos, texto))
 
 
-I1, I2, I3, I4 = "Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"
+I1, I2, I3, I4 = "Thales Lázaro", "Rafael Dayvid", "Vinícius Carvalho", "Pedro Peixoto"
 
 # 1 · capa
 slide("")
@@ -150,7 +150,7 @@ cv.drawCentredString(W / 2, H * 0.36, "Thales Lázaro · Rafael Dayvid · Pedro 
 cv.setFont("Sans", 15)
 cv.drawCentredString(W / 2, H * 0.29, "Inteligência Artificial 2026.2 · UFSJ · Profa. Érica Carvalho")
 cv.drawCentredString(W / 2, H * 0.23, "github.com/thmlazaro/tp2-ia-2026.2")
-fala(I1, 0.3, "Bom dia. Somos [nomes]. Nosso trabalho compara duas formas de usar modelos de linguagem para "
+fala(I1, 0.3, "Bom dia. Somos Thales, Rafael, Vinícius e Pedro. Nosso trabalho compara duas formas de usar modelos de linguagem para "
      "corrigir redações do ENEM: ajustar um BERT em português e usar um LLM por API sem treino.")
 
 # 2 · problema
@@ -168,7 +168,7 @@ fala(I1, 1.2, "Explicar as 5 competências e a escala. Dizer que o problema é u
 # 3 · dados
 slide("Dados: Extended Essay-BR", I1)
 d = EST
-y = bullets([f"**{d['corpus_total']} redações** do ENEM corrigidas por especialistas, {d['temas']['treino']} temas "
+y = bullets([f"**{d['corpus_total']} redações** no modelo do ENEM, corrigidas por especialistas,{d['temas']['treino']} temas "
              "(Marinho, Anchiêta e Moura, JIDM 2022; licença MIT).",
              f"Splits oficiais dos autores: **{d['final']['train']} / {d['final']['dev']} / {d['final']['test']}** "
              "(treino / dev / teste) após a limpeza.",
@@ -178,7 +178,7 @@ y = bullets([f"**{d['corpus_total']} redações** do ENEM corrigidas por especia
              f"Notas concentradas em 120 e 160; {pct(d['tokens']['test']['frac_maior_512'], 1)} do teste passa "
              "de 512 *tokens*."], estilo=sPeq)
 figura("dist_notas.png", 3.5 * cm, 1.2 * cm, 27 * cm)
-fala(I1, 1.5, "Corpus público e grande. Usamos os splits oficiais para comparar com a literatura. Mostrar o "
+fala(I1, 1.2, "Corpus público e grande. Usamos os splits oficiais para comparar com a literatura. Mostrar o "
      "gráfico: as notas 0, 40 e 200 são raras, o que vai explicar parte dos erros. O teste nunca foi usado para "
      "escolher nada.")
 
@@ -208,14 +208,14 @@ y = bullets(["`neuralmind/bert-base-portuguese-cased` (110 M parâmetros) + cama
                 if BT else "; Colab com GPU T4.")],
             largura=15 * cm, estilo=sPeq)
 figura("bertimbau_treino.png", 17.3 * cm, 3.0 * cm, 15 * cm)
-fala(I2, 1.4, "Por que regressão: as notas são ordinais, errar por 40 é melhor que errar por 200. Mostrar a "
+fala(I2, 1.2, "Por que regressão: as notas são ordinais, errar por 40 é melhor que errar por 200. Mostrar a "
      "curva: a seleção da época é feita no dev, nunca no teste.")
 
 # 6 · MariTalk
 slide("MariTalk: prompt e confiabilidade", I2)
 bullets(["*Prompt* de sistema: papel de corretor do ENEM, descrição das 5 competências e dos níveis, "
          "fuga ao tema = 0, **resposta só em JSON**.",
-         "Temperatura 0 · o código **valida** cada resposta (5 notas em {0, …, 200}) e **recalcula o total**.",
+         "Temperatura 0 (0,3 só ao repetir) · o código **valida** cada resposta (5 notas em {0, …, 200}) e **recalcula o total**.",
          "Até 3 novas tentativas, espera crescente no erro 429, *cache* em disco (nunca paga duas vezes).",
          "Piloto com 5 redações → estimativa de custo → lote completo.",
          f"Resultado: **{MT['ok']}/{MT['n']} redações válidas, {MT['falhas']} falhas**, custo "
@@ -243,7 +243,7 @@ bullets(["`streamlit run app/app.py`",
          "3. Notas lado a lado + justificativas e sugestões do MariTalk + tabela de diferença.",
          "4. Colar uma redação curta → aviso; sem internet → mensagem clara, o BERTimbau continua.",
          "Plano B: vídeo gravado da demo (sem depender de rede)."])
-fala(I3, 4.0, "Rodar a demo. Usar o botão de exemplo para mostrar a nota humana. Ler uma justificativa do "
+fala(I3, 3.0, "Rodar a demo. Usar o botão de exemplo para mostrar a nota humana. Ler uma justificativa do "
      "MariTalk em voz alta. Se a rede cair, usar o vídeo.")
 
 # 9 · resultados tabela
@@ -265,7 +265,7 @@ pc = AN["desempenho"]["pior_competencia_qwk"]
 bullets([f"Competência mais difícil na média: **{DIFICIL.upper()}**."]
         + [f"{NOME[mo]}: pior **{pc[mo].upper()}** ({br(m(mo, pc[mo], 'QWK'))})" for mo in reais],
         x=22 * cm, largura=10.5 * cm, estilo=sPeq)
-fala(I4, 0.8, "Mostrar onde cada modelo erra mais. No MariTalk, a C1: ele é rígido com a gramática.")
+fala(I4, 0.6, "Mostrar onde cada modelo erra mais. No MariTalk, a C1: ele é rígido com a gramática.")
 
 # 11 · viés
 slide("O MariTalk é mais severo", I4)
@@ -277,7 +277,7 @@ bullets([f"Nota total média: **{br(V['maritalk']['total']['media_prev'], 0)}** 
          + ", ".join(f"{NOME[mo].split(' ')[0]} {sinal(V[mo]['total']['vies'])}" for mo in reais if mo != "maritalk")
          + "), mas **regridem à média**: sobem as fracas, descem as excelentes."],
         x=21 * cm, largura=11.5 * cm, estilo=sPeq)
-fala(I4, 1.0, "O LLM aplica a matriz ao pé da letra e não conhece a calibração dos corretores do corpus. Os "
+fala(I4, 0.8, "O LLM aplica a matriz ao pé da letra e não conhece a calibração dos corretores do corpus. Os "
      "supervisionados aprenderam a média e evitam os extremos.")
 
 # 12 · erros e limitações
@@ -293,7 +293,7 @@ bullets([f"**Redações anuladas** (nota 0): {ZERO['tfidf']['n_real_zero']} no t
          + (f"; MAE total do BERTimbau {br(TAM['bertimbau']['<=512']['mae_total'], 0)} (curtas) × "
             f"{br(TAM['bertimbau']['>512']['mae_total'], 0)} (longas)." if TEM_BERT else "."),
          "Uma semente, um *prompt*, uma nota humana por redação."])
-fala(I4, 1.0, "Ser honesto sobre as limitações, cada uma com número. Os temas repetidos são a principal "
+fala(I4, 0.8, "Ser honesto sobre as limitações, cada uma com número. Os temas repetidos são a principal "
      "ressalva para os supervisionados.")
 
 # 13 · conclusões
@@ -321,7 +321,7 @@ cv.save()
 # ============================================================ roteiro
 QW = {mo: br(m(mo, "medio", "QWK")) for mo in MODELOS}
 L = ["# Roteiro da apresentação (15 min)\n",
-     "Gerado por `apresentacao/gerar_slides.py`. Substitua \"Integrante 1–4\" pelos nomes.\n",
+     "Gerado por `apresentacao/gerar_slides.py`. Tempos aproximados; a meta é terminar em até 15 min.\n",
      "| Integrante | Slides | Tempo |\n|---|---|---|"]
 for q in [I1, I2, I3, I4]:
     sl = [s for s, quem, _, _ in roteiro if quem == q]

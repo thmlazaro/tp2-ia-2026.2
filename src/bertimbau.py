@@ -162,7 +162,13 @@ def grafico_treino(info, caminho):
     import matplotlib.pyplot as plt
 
     hist = info["historico"]
-    ev = [h for h in hist if "eval_qwk_medio" in h]
+    # uma avaliação por época: a última entrada do histórico repete a avaliação do melhor
+    # modelo recarregado (load_best_model_at_end) e não deve ser desenhada como outra época
+    por_epoca = {}
+    for h in hist:
+        if "eval_qwk_medio" in h:
+            por_epoca.setdefault(round(h["epoch"]), h)
+    ev = [por_epoca[k] for k in sorted(por_epoca)]
     tr = [h for h in hist if "loss" in h and "eval_loss" not in h]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6))
     a1.plot([h["epoch"] for h in tr], [h["loss"] for h in tr], label="treino", alpha=.7)

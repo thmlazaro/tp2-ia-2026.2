@@ -18,7 +18,7 @@ Inclui uma aplicação **Streamlit** para corrigir uma redação com o BERTimbau
 
 ## 1. Instalação
 
-Requisitos: **Python 3.10+** (testado com 3.12) e Git.
+Requisitos: **Python 3.12** (o `numpy` fixado no `requirements.txt` não instala em versões anteriores) e Git.
 
 ```bash
 git clone https://github.com/thmlazaro/tp2-ia-2026.2.git
