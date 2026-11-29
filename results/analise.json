@@ -1,0 +1,744 @@
+{
+  "n": 985,
+  "modelos": [
+    "trivial",
+    "tfidf",
+    "maritalk"
+  ],
+  "desempenho": {
+    "melhor_qwk_medio": "tfidf",
+    "melhor_qwk_total": "tfidf",
+    "melhor_mae_medio": "tfidf",
+    "melhor_mae_total": "tfidf",
+    "pior_competencia_qwk": {
+      "tfidf": "c3",
+      "maritalk": "c1"
+    },
+    "melhor_competencia_qwk": {
+      "tfidf": "c4",
+      "maritalk": "c2"
+    },
+    "qwk": {
+      "trivial": {
+        "c1": 0.0,
+        "c2": 0.0,
+        "c3": 0.0,
+        "c4": 0.0,
+        "c5": 0.0,
+        "média c1–c5": 0.0,
+        "total": 0.0
+      },
+      "tfidf": {
+        "c1": 0.4609,
+        "c2": 0.4633,
+        "c3": 0.4569,
+        "c4": 0.5943,
+        "c5": 0.5388,
+        "média c1–c5": 0.5028,
+        "total": 0.6229
+      },
+      "maritalk": {
+        "c1": 0.2044,
+        "c2": 0.4833,
+        "c3": 0.42,
+        "c4": 0.2895,
+        "c5": 0.406,
+        "média c1–c5": 0.3607,
+        "total": 0.4372
+      }
+    },
+    "mae": {
+      "trivial": {
+        "c1": 24.24,
+        "c2": 31.11,
+        "c3": 25.62,
+        "c4": 34.96,
+        "c5": 38.54,
+        "média c1–c5": 30.9,
+        "total": 144.57
+      },
+      "tfidf": {
+        "c1": 15.96,
+        "c2": 21.85,
+        "c3": 20.99,
+        "c4": 22.62,
+        "c5": 28.22,
+        "média c1–c5": 21.93,
+        "total": 94.05
+      },
+      "maritalk": {
+        "c1": 46.21,
+        "c2": 24.61,
+        "c3": 25.06,
+        "c4": 43.82,
+        "c5": 42.23,
+        "média c1–c5": 36.39,
+        "total": 160.08
+      }
+    }
+  },
+  "ic95": {
+    "trivial": {
+      "qwk_medio": [
+        0.0,
+        0.0
+      ],
+      "qwk_total": [
+        0.0,
+        0.0
+      ]
+    },
+    "tfidf": {
+      "qwk_medio": [
+        0.46844780423280985,
+        0.5342878352382207
+      ],
+      "qwk_total": [
+        0.5864584136089777,
+        0.6613248403926055
+      ]
+    },
+    "maritalk": {
+      "qwk_medio": [
+        0.3322247871220311,
+        0.38823448632136964
+      ],
+      "qwk_total": [
+        0.40070956483153747,
+        0.4753329612421246
+      ]
+    }
+  },
+  "pareado": {
+    "trivial>tfidf": {
+      "qwk_medio": 0.0,
+      "qwk_total": 0.0
+    },
+    "trivial>maritalk": {
+      "qwk_medio": 0.0,
+      "qwk_total": 0.0
+    },
+    "tfidf>maritalk": {
+      "qwk_medio": 1.0,
+      "qwk_total": 1.0
+    }
+  },
+  "vies": {
+    "trivial": {
+      "c1": {
+        "media_real": 134.497461928934,
+        "media_prev": 120.0,
+        "vies": -14.49746192893401,
+        "frac_abaixo": 0.43756345177664974,
+        "frac_acima": 0.09441624365482233,
+        "desvio_prev": 0.0,
+        "desvio_real": 32.19882723421718
+      },
+      "c2": {
+        "media_real": 134.0507614213198,
+        "media_prev": 120.0,
+        "vies": -14.050761421319796,
+        "frac_abaixo": 0.4720812182741117,
+        "frac_acima": 0.16040609137055836,
+        "desvio_prev": 0.0,
+        "desvio_real": 39.60087281836802
+      },
+      "c3": {
+        "media_real": 115.8984771573604,
+        "media_prev": 120.0,
+        "vies": 4.101522842639594,
+        "frac_abaixo": 0.24974619289340103,
+        "frac_acima": 0.28426395939086296,
+        "desvio_prev": 0.0,
+        "desvio_real": 38.012485215142654
+      },
+      "c4": {
+        "media_real": 136.04060913705584,
+        "media_prev": 120.0,
+        "vies": -16.04060913705584,
+        "frac_abaixo": 0.4558375634517767,
+        "frac_acima": 0.16142131979695432,
+        "desvio_prev": 0.0,
+        "desvio_real": 45.48919258356866
+      },
+      "c5": {
+        "media_real": 116.8730964467005,
+        "media_prev": 120.0,
+        "vies": 3.1269035532994924,
+        "frac_abaixo": 0.34213197969543147,
+        "frac_acima": 0.3187817258883249,
+        "desvio_prev": 0.0,
+        "desvio_real": 52.49824945838629
+      },
+      "total": {
+        "media_real": 637.3604060913706,
+        "media_prev": 600.0,
+        "vies": -37.36040609137056,
+        "frac_abaixo": 0.5553299492385787,
+        "frac_acima": 0.33908629441624366,
+        "desvio_prev": 0.0,
+        "desvio_real": 178.75227287155118
+      }
+    },
+    "tfidf": {
+      "c1": {
+        "media_real": 134.497461928934,
+        "media_prev": 134.21319796954316,
+        "vies": -0.28426395939086296,
+        "frac_abaixo": 0.18883248730964466,
+        "frac_acima": 0.16751269035532995,
+        "desvio_prev": 21.77619039026349,
+        "desvio_real": 32.19882723421718
+      },
+      "c2": {
+        "media_real": 134.0507614213198,
+        "media_prev": 134.2944162436548,
+        "vies": 0.2436548223350254,
+        "frac_abaixo": 0.2416243654822335,
+        "frac_acima": 0.2263959390862944,
+        "desvio_prev": 25.124377986260352,
+        "desvio_real": 39.60087281836802
+      },
+      "c3": {
+        "media_real": 115.8984771573604,
+        "media_prev": 118.21319796954315,
+        "vies": 2.314720812182741,
+        "frac_abaixo": 0.21725888324873097,
+        "frac_acima": 0.23451776649746192,
+        "desvio_prev": 24.98892495390765,
+        "desvio_real": 38.012485215142654
+      },
+      "c4": {
+        "media_real": 136.04060913705584,
+        "media_prev": 137.2994923857868,
+        "vies": 1.2588832487309645,
+        "frac_abaixo": 0.24467005076142131,
+        "frac_acima": 0.23147208121827412,
+        "desvio_prev": 32.30344959030108,
+        "desvio_real": 45.48919258356866
+      },
+      "c5": {
+        "media_real": 116.8730964467005,
+        "media_prev": 119.6751269035533,
+        "vies": 2.802030456852792,
+        "frac_abaixo": 0.2578680203045685,
+        "frac_acima": 0.27411167512690354,
+        "desvio_prev": 34.166855650019734,
+        "desvio_real": 52.49824945838629
+      },
+      "total": {
+        "media_real": 637.3604060913706,
+        "media_prev": 643.6954314720812,
+        "vies": 6.33502538071066,
+        "frac_abaixo": 0.41928934010152286,
+        "frac_acima": 0.4152284263959391,
+        "desvio_prev": 118.88775120946619,
+        "desvio_real": 178.75227287155118
+      }
+    },
+    "maritalk": {
+      "c1": {
+        "media_real": 134.497461928934,
+        "media_prev": 92.1015228426396,
+        "vies": -42.39593908629442,
+        "frac_abaixo": 0.7786802030456853,
+        "frac_acima": 0.03857868020304569,
+        "desvio_prev": 31.07409594397726,
+        "desvio_real": 32.19882723421718
+      },
+      "c2": {
+        "media_real": 134.0507614213198,
+        "media_prev": 126.1725888324873,
+        "vies": -7.878172588832487,
+        "frac_abaixo": 0.349238578680203,
+        "frac_acima": 0.16852791878172588,
+        "desvio_prev": 30.724163908303606,
+        "desvio_real": 39.60087281836802
+      },
+      "c3": {
+        "media_real": 115.8984771573604,
+        "media_prev": 108.38578680203045,
+        "vies": -7.5126903553299496,
+        "frac_abaixo": 0.35634517766497464,
+        "frac_acima": 0.17969543147208122,
+        "desvio_prev": 27.790106903035525,
+        "desvio_real": 38.012485215142654
+      },
+      "c4": {
+        "media_real": 136.04060913705584,
+        "media_prev": 99.69543147208122,
+        "vies": -36.34517766497462,
+        "frac_abaixo": 0.6893401015228426,
+        "frac_acima": 0.06091370558375635,
+        "desvio_prev": 28.347234086006594,
+        "desvio_real": 45.48919258356866
+      },
+      "c5": {
+        "media_real": 116.8730964467005,
+        "media_prev": 89.74619289340102,
+        "vies": -27.126903553299492,
+        "frac_abaixo": 0.5025380710659898,
+        "frac_acima": 0.14619289340101524,
+        "desvio_prev": 51.85224227246364,
+        "desvio_real": 52.49824945838629
+      },
+      "total": {
+        "media_real": 637.3604060913706,
+        "media_prev": 516.1015228426396,
+        "vies": -121.25888324873097,
+        "frac_abaixo": 0.7776649746192893,
+        "frac_acima": 0.16142131979695432,
+        "desvio_prev": 144.2256793820263,
+        "desvio_real": 178.75227287155118
+      }
+    }
+  },
+  "vies_por_faixa": {
+    "trivial": {
+      "0-400": {
+        "n": 71,
+        "vies_total": 365.07042253521126
+      },
+      "400-600": {
+        "n": 263,
+        "vies_total": 102.20532319391636
+      },
+      "600-800": {
+        "n": 418,
+        "vies_total": -74.44976076555024
+      },
+      "800-1000": {
+        "n": 233,
+        "vies_total": -250.9871244635193
+      }
+    },
+    "tfidf": {
+      "0-400": {
+        "n": 71,
+        "vies_total": 271.5492957746479
+      },
+      "400-600": {
+        "n": 263,
+        "vies_total": 65.39923954372624
+      },
+      "600-800": {
+        "n": 418,
+        "vies_total": -21.5311004784689
+      },
+      "800-1000": {
+        "n": 233,
+        "vies_total": -91.1587982832618
+      }
+    },
+    "maritalk": {
+      "0-400": {
+        "n": 71,
+        "vies_total": 120.0
+      },
+      "400-600": {
+        "n": 263,
+        "vies_total": -54.752851711026615
+      },
+      "600-800": {
+        "n": 418,
+        "vies_total": -143.0622009569378
+      },
+      "800-1000": {
+        "n": 233,
+        "vies_total": -230.72961373390558
+      }
+    }
+  },
+  "maiores_erros": {
+    "trivial": [
+      {
+        "id": "essay_00079",
+        "tema": "O que podemos aprender com a prática esportiva?",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 120,
+          "c5": 120,
+          "total": 600
+        },
+        "erro_total": 600,
+        "n_tokens": 272,
+        "n_palavras": 221,
+        "n_paragrafos": 4,
+        "inicio": "A prática de esporte é uma recomendação que todos os especialistas da área de saúde passam para as pessoas, e revelam que os benefícios são de grande plenitude, tanto na parte física como social.\nA ONU, Organização das Nações Unidas, revelou que as pessoas praticam atividades esportivas, tendem a melhorar o condicionamento físico, como disposição no dia a dia, diminuição de chance de adquirir algu"
+      },
+      {
+        "id": "essay_00035",
+        "tema": "Patrimônio histórico e cultural brasileiro: um caso de descaso",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 120,
+          "c5": 120,
+          "total": 600
+        },
+        "erro_total": 600,
+        "n_tokens": 231,
+        "n_palavras": 193,
+        "n_paragrafos": 5,
+        "inicio": "Na noite de domingo dia dois de setembro de 2018 por volta das 19:30 da noite , houve um incidente com o Museu nacional do Rio de Janeiro. Dentre tantos motivos relevantes, temos: destruição de fósseis antigos e assim como uma perca para o Brasil.\nO Museu foi fundado em seis de junho de 1818, nesse ano completou duzentos anos da sua existência. Ninguém sabe como começou o incêndio, mas muitos acre"
+      },
+      {
+        "id": "essay_00059",
+        "tema": "O que podemos aprender com a prática esportiva?",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 120,
+          "c5": 120,
+          "total": 600
+        },
+        "erro_total": 600,
+        "n_tokens": 219,
+        "n_palavras": 166,
+        "n_paragrafos": 5,
+        "inicio": "Olimpíadas: práticas de esportes em compentição, que ocorre de quatro em quatro anos, Período suficiente para Sabermos a importância do esporte em nossas vidas desde a infância até a velhices O esporte não e apenas um meio de ganhar dinheiro, e também meios de aderir a uma boa qualidade de vida.\nNa infância, o esporte tem como papel importante no desenvolvimento do crescimento físico e contribui t"
+      }
+    ],
+    "tfidf": [
+      {
+        "id": "essay_00040",
+        "tema": "Como melhorar a educação, sem valorizar o professor?",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 160,
+          "c2": 160,
+          "c3": 120,
+          "c4": 120,
+          "c5": 120,
+          "total": 680
+        },
+        "erro_total": 680,
+        "n_tokens": 250,
+        "n_palavras": 201,
+        "n_paragrafos": 4,
+        "inicio": "Conhecimento sobre a realidade do brasileiro é para a política apenas números de lucro ou dívidas a serem pagas, pois são poucos que já passaram por escolas públicas e hoje nos representam, a base dos problemas educacionais começam em Brasília.\nEducar a ignorância sobre o país trazida pelos alunos - que não entendem de política porque seus pais e amigos não debatem temas como crise econômica, corr"
+      },
+      {
+        "id": "essay_00059",
+        "tema": "O que podemos aprender com a prática esportiva?",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 120,
+          "c5": 160,
+          "total": 640
+        },
+        "erro_total": 640,
+        "n_tokens": 219,
+        "n_palavras": 166,
+        "n_paragrafos": 5,
+        "inicio": "Olimpíadas: práticas de esportes em compentição, que ocorre de quatro em quatro anos, Período suficiente para Sabermos a importância do esporte em nossas vidas desde a infância até a velhices O esporte não e apenas um meio de ganhar dinheiro, e também meios de aderir a uma boa qualidade de vida.\nNa infância, o esporte tem como papel importante no desenvolvimento do crescimento físico e contribui t"
+      },
+      {
+        "id": "essay_00048",
+        "tema": "Violência e drogas: o papel do usuário",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 120,
+          "c5": 120,
+          "total": 600
+        },
+        "erro_total": 600,
+        "n_tokens": 261,
+        "n_palavras": 198,
+        "n_paragrafos": 4,
+        "inicio": "Infelizmente, no Brasil, na maioria dos lugares onde vamos notamos o alto nível da violência. Apesar de existir conflitos em solo brasileiro desde o início de nossa colonização, não podemos deixar de lutar por um país melhor e podemos conseguir através de um investimento melhor no sistema de educação.\nSegundo Immanuel Kant, o homem não é nada alem daquilo que a educação faz dele. Partindo desse pe"
+      }
+    ],
+    "maritalk": [
+      {
+        "id": "essay_06417",
+        "tema": "Por que causas o jovem tem se mobilizado atualmente no Brasil?",
+        "real": {
+          "c1": 200,
+          "c2": 120,
+          "c3": 160,
+          "c4": 160,
+          "c5": 160,
+          "total": 800
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 0,
+          "c3": 0,
+          "c4": 80,
+          "c5": 0,
+          "total": 200
+        },
+        "erro_total": -600,
+        "n_tokens": 223,
+        "n_palavras": 158,
+        "n_paragrafos": 4,
+        "inicio": "A crise econômica europeia foi originada da imprudência política-administrativa de países europeus como a Grécia, que gastavam mais do que arrecadavam, criando um déficit público. Esta crise com certeza acarretará em más consequências mundiais na economia, por esta se encontrar no ápice de globalização.\nO mau momento europeu, evidenciado pela desconfiança generalizada dos investidores, pode gerar ",
+        "justificativas_maritalk": {
+          "c1": "O texto apresenta estrutura sintática razoável e vocabulário adequado, mas contém desvios gramaticais e de pontuação (ex.: 'acarretará em', 'ao invés de vende-lo bruto').",
+          "c2": "O texto aborda a crise econômica europeia e seus impactos no Brasil, fugindo totalmente do tema proposto sobre mobilização juvenil no país.",
+          "c3": "Não há defesa de ponto de vista sobre as causas da mobilização dos jovens; o texto discute economia internacional sem relação com o tema.",
+          "c4": "Há alguma coesão entre as ideias econômicas apresentadas, mas a progressão textual não atende ao gênero dissertativo-argumentativo sobre o tema exigido.",
+          "c5": "Inexistente: não há proposta de intervenção relacionada à mobilização juvenil nem respeito aos direitos humanos nesse contexto."
+        }
+      },
+      {
+        "id": "essay_04563",
+        "tema": "Por que não há novas manifestações nas ruas?",
+        "real": {
+          "c1": 200,
+          "c2": 200,
+          "c3": 200,
+          "c4": 200,
+          "c5": 200,
+          "total": 1000
+        },
+        "previsto": {
+          "c1": 80,
+          "c2": 120,
+          "c3": 80,
+          "c4": 80,
+          "c5": 80,
+          "total": 440
+        },
+        "erro_total": -560,
+        "n_tokens": 318,
+        "n_palavras": 224,
+        "n_paragrafos": 5,
+        "inicio": "Após as famosas manifestações de 2013, muitos achavam que o povo brasileiro havia se tornado politicamente consciente, abandonando seu comportamento apático, outrora conquistado , para se tornar mais participativo, sabedor de suas responsabilidades.\nInfelizmente, a teoria supracitada não vem se confirmando. Qual(is) seria(m) o(s) motivo(s) ? Evidentemente a análise para tal questionamento não é tã",
+        "justificativas_maritalk": {
+          "c1": "Há desvios de pontuação, uso inadequado de parênteses e problemas de concordância que comprometem a correção gramatical e a fluidez do texto.",
+          "c2": "O texto aborda o tema e mobiliza algumas referências ao contexto político brasileiro, mas carece de aprofundamento teórico e de repertório sociocultural mais diversificado.",
+          "c3": "A argumentação é apresentada de forma assistemática e por vezes confusa, com frases longas e falta de encadeamento lógico claro entre as ideias.",
+          "c4": "A coesão é frágil: há quebra de paralelismo, uso excessivo de interrogações retóricas e conectivos insuficientes para articular as partes do texto.",
+          "c5": "A proposta de intervenção é genérica (‘faxina política’, ‘voto consciente’) e não detalha agente, meio/modo ou mecanismos concretos de implementação."
+        }
+      },
+      {
+        "id": "essay_06222",
+        "tema": "O Brasil e o conflito: defesa do meio ambiente X desenvolvimento econmico",
+        "real": {
+          "c1": 200,
+          "c2": 200,
+          "c3": 160,
+          "c4": 200,
+          "c5": 200,
+          "total": 960
+        },
+        "previsto": {
+          "c1": 80,
+          "c2": 120,
+          "c3": 80,
+          "c4": 80,
+          "c5": 80,
+          "total": 440
+        },
+        "erro_total": -520,
+        "n_tokens": 286,
+        "n_palavras": 224,
+        "n_paragrafos": 5,
+        "inicio": "O Brasil se sente confuso em relação a defender o meio ambiente ou se desenvolver economicamente, principalmente após a publicação do relatório do IPCC que aponta situações climáticas catastróficas, porém duvidosas.\nNos dias atuais, as pessoas parecem se preocupar mais com as mudanças climáticas, não só pelas alterações causadas(enchentes, secas prolongadas, mudanças bruscas de temperatura) mas ta",
+        "justificativas_maritalk": {
+          "c1": "Há problemas de concordância, pontuação e registro (ex.: 'O Brasil se sente confuso', 'veridicidade de relatórios como o do IPCC? Este possui...'), além de trechos coloquiais e imprecisos.",
+          "c2": "O texto aborda o tema e menciona conhecimentos de atualidades (IPCC, BRIC, G20, matriz energética), mas o faz de modo superficial e com imprecisões factuais (ex.: questionamento infundado sobre fraude no IPCC).",
+          "c3": "A argumentação é frágil e contraditória: ora questiona a confiabilidade das evidências climáticas, ora defende o desenvolvimento sustentável, sem organizar bem as ideias em defesa de um ponto de vista claro.",
+          "c4": "Há uso limitado de conectivos e problemas de coesão entre parágrafos, com repetições e transições pouco claras.",
+          "c5": "A proposta de intervenção é genérica ('desenvolver sem agredir o meio ambiente' e 'desenvolvimento sustentável'), sem detalhar agente, meio/modo e finalidade de forma concreta."
+        }
+      }
+    ]
+  },
+  "tamanho": {
+    "trivial": {
+      "<=512": {
+        "n": 874,
+        "mae_total": 139.26773455377574,
+        "mae_medio": 29.9954233409611,
+        "qwk_total": 0.0,
+        "media_real_total": 623.7528604118993
+      },
+      ">512": {
+        "n": 111,
+        "mae_total": 186.3063063063063,
+        "mae_medio": 37.98198198198198,
+        "qwk_total": 0.0,
+        "media_real_total": 744.5045045045046
+      }
+    },
+    "tfidf": {
+      "<=512": {
+        "n": 874,
+        "mae_total": 95.65217391304348,
+        "mae_medio": 22.389016018306638,
+        "qwk_total": 0.5949894488898494,
+        "media_real_total": 623.7528604118993
+      },
+      ">512": {
+        "n": 111,
+        "mae_total": 81.44144144144144,
+        "mae_medio": 18.306306306306304,
+        "qwk_total": 0.6688558539640703,
+        "media_real_total": 744.5045045045046
+      }
+    },
+    "maritalk": {
+      "<=512": {
+        "n": 874,
+        "mae_total": 161.09839816933638,
+        "mae_medio": 36.558352402745996,
+        "qwk_total": 0.41412613937431075,
+        "media_real_total": 623.7528604118993
+      },
+      ">512": {
+        "n": 111,
+        "mae_total": 152.07207207207207,
+        "mae_medio": 35.02702702702703,
+        "qwk_total": 0.3805653281572243,
+        "media_real_total": 744.5045045045046
+      }
+    }
+  },
+  "concordancia": {
+    "tfidf~maritalk": 0.37953895651348424
+  },
+  "notas_zero": {
+    "trivial": {
+      "n_real_zero": 9,
+      "media_prevista_nos_zeros": 600.0,
+      "acertou_zero": 0,
+      "previu_zero_total": 0
+    },
+    "tfidf": {
+      "n_real_zero": 9,
+      "media_prevista_nos_zeros": 564.4444444444445,
+      "acertou_zero": 0,
+      "previu_zero_total": 0
+    },
+    "maritalk": {
+      "n_real_zero": 9,
+      "media_prevista_nos_zeros": 364.44444444444446,
+      "acertou_zero": 0,
+      "previu_zero_total": 1
+    }
+  },
+  "limitacoes": {
+    "frac_teste_tema_visto_no_treino": 1.0,
+    "temas_treino": 151,
+    "temas_teste": 143,
+    "frac_teste_maior_512": 0.11269035532994924,
+    "distribuicao_teste": {
+      "c1": {
+        "0": 0.012182741116751269,
+        "40": 0.003045685279187817,
+        "80": 0.07918781725888324,
+        "120": 0.46802030456852795,
+        "160": 0.39086294416243655,
+        "200": 0.046700507614213196
+      },
+      "c2": {
+        "0": 0.017258883248730966,
+        "40": 0.018274111675126905,
+        "80": 0.12487309644670051,
+        "120": 0.36751269035532996,
+        "160": 0.37969543147208124,
+        "200": 0.09238578680203045
+      },
+      "c3": {
+        "0": 0.029441624365482234,
+        "40": 0.028426395939086295,
+        "80": 0.2263959390862944,
+        "120": 0.46598984771573604,
+        "160": 0.23045685279187816,
+        "200": 0.019289340101522844
+      },
+      "c4": {
+        "0": 0.03248730964467005,
+        "40": 0.01015228426395939,
+        "80": 0.11878172588832488,
+        "120": 0.38274111675126904,
+        "160": 0.27411167512690354,
+        "200": 0.1817258883248731
+      },
+      "c5": {
+        "0": 0.07918781725888324,
+        "40": 0.04365482233502538,
+        "80": 0.19593908629441625,
+        "120": 0.33908629441624366,
+        "160": 0.2416243654822335,
+        "200": 0.10050761421319797
+      }
+    },
+    "frac_teste_c_extremas_0_40_200": {
+      "c1": 0.06192893401015229,
+      "c2": 0.12791878172588833,
+      "c3": 0.07715736040609138,
+      "c4": 0.22436548223350253,
+      "c5": 0.2233502538071066
+    },
+    "maritalk": {
+      "n": 985,
+      "ok": 985,
+      "falhas": 0,
+      "taxa_falha": 0.0,
+      "tokens_entrada": 992549,
+      "tokens_saida": 433188,
+      "custo_estimado_rs": 13.6265,
+      "custo_por_redacao_rs": 0.013834010152284264
+    }
+  }
+}

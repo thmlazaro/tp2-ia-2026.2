@@ -15,6 +15,9 @@ tqdm==4.70.1
 requests==2.34.2
 tabulate==0.10.0
 
+# Geração do relatório e dos slides em PDF
+reportlab==5.1.2
+
 # Testes e execução dos notebooks
 pytest==9.2.0
 nbformat==5.11.1
