@@ -78,7 +78,7 @@ Não. A época do BERTimbau e o alpha do TF-IDF foram escolhidos no dev. O teste
 Ele não viu as notas do corpus: é severo (−121 pontos no total, pior na C1). Os supervisionados aprenderam a calibração dos corretores, e os temas do teste aparecem no treino.
 
 **E o truncamento em 512 tokens?**  
-Afeta 11,3% do teste. Ver análise.
+Afeta 11,3% do teste. MAE total do BERTimbau: 92,4 (curtas) e 69,9 (longas).
 
 **Quanto custou e é reprodutível?**  
 R$ 13,63 para 985 redações. Temperatura 0 e cache de todas as respostas: rodar de novo não custa nada e devolve as mesmas notas.

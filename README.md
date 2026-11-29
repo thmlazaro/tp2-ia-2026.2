@@ -72,7 +72,7 @@ Na raiz do repositório, com o ambiente virtual ativado:
 streamlit run app/app.py
 ```
 
-Abra **http://localhost:8501**. Na barra lateral escolha o modelo (BERTimbau, MariTalk ou Ambos) e confira se o modelo e a chave aparecem com ✅. Cole uma redação (ou use **Carregar redação de exemplo**) e clique em **Corrigir**. A primeira correção do BERTimbau demora alguns segundos (carregamento do modelo); as seguintes levam ~1 s na CPU.
+Abra **http://localhost:8501**. Na barra lateral escolha o modelo (BERTimbau, MariTalk ou Ambos) e confira se o modelo e a chave aparecem com ✅. Cole uma redação (ou use **Carregar redação de exemplo**) e clique em **Corrigir**. A primeira correção do BERTimbau demora mais (carregamento do modelo); as seguintes levam poucos segundos na CPU.
 
 ## 5. Reproduzir os resultados
 

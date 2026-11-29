@@ -409,12 +409,19 @@ TABELA(["Hiperparâmetro", "Valor"], [
     ["Seleção do modelo", "melhor QWK médio no dev"],
 ], [6, 10], "Hiperparâmetros do *fine-tuning* do BERTimbau.")
 if BT:
-    ev = [h for h in BT["historico"] if "eval_qwk_medio" in h]
+    ev = {}
+    for h in BT["historico"]:          # a última entrada repete a avaliação do melhor modelo recarregado
+        if "eval_qwk_medio" in h:
+            ev.setdefault(int(round(h["epoch"])), h)
+    ev = [ev[k] for k in sorted(ev)]
     linhas = [[int(round(h["epoch"])), br(h["eval_loss"], 4), br(h["eval_qwk_medio"]), br(h["eval_mae_medio"], 1)]
               + [br(h[f"eval_qwk_c{k}"]) for k in range(1, 6)] for h in ev]
+    melhor_ep = max(ev, key=lambda h: h["eval_qwk_medio"])
     P(f"O treino levou {br(BT['duracao_treino_s'] / 60, 1)} minutos na {BT['gpu']}. A Tabela {proxima_tab()} e a "
-      f"Figura {proximo_fig()} mostram a evolução no dev; o melhor QWK médio no dev foi "
-      f"{br(BT['melhor_qwk_medio_dev'])}.")
+      f"Figura {proximo_fig()} mostram a evolução no dev. O melhor QWK médio no dev "
+      f"({br(BT['melhor_qwk_medio_dev'])}) foi atingido na **época {int(round(melhor_ep['epoch']))}**; nas "
+      "épocas seguintes a perda no dev voltou a subir, sinal de sobreajuste, e por isso o modelo final é o "
+      "*checkpoint* dessa época, não o da última.")
     TABELA(["Época", "Perda dev", "QWK médio", "MAE médio"] + [f"QWK C{k}" for k in range(1, 6)], linhas,
            [1.3, 1.8, 1.8, 1.8] + [1.86] * 5, "Métricas do BERTimbau no conjunto de desenvolvimento por época.")
     FIGURA("bertimbau_treino.png", "Curvas de treino do BERTimbau: perda e QWK médio no dev por época.", 14)
@@ -518,8 +525,8 @@ P(f"A Figura {proximo_fig()} mostra o viés médio (previsto − real). A nota t
   f"{br(V['maritalk']['total']['media_real'], 1)}. O **MariTalk é mais severo** que os humanos em todas as "
   f"competências: sua nota total média é {br(V['maritalk']['total']['media_prev'], 1)} (viés "
   f"{sinal(V['maritalk']['total']['vies'])}), e ele dá nota total menor que a humana em "
-  f"{pct(V['maritalk']['total']['frac_abaixo'], 0)} das redações. Os modelos supervisionados quase não têm viés "
-  "médio, porque aprenderam a distribuição do corpus: "
+  f"{pct(V['maritalk']['total']['frac_abaixo'], 0)} das redações. Os modelos supervisionados têm viés médio bem "
+  "menor, porque aprenderam a distribuição do corpus: "
   + ", ".join(f"{NOME[mo]} {sinal(V[mo]['total']['vies'])}" for mo in reais if mo != "maritalk") + " pontos no total.")
 FIGURA("vies_por_competencia.png", "Viés médio por competência (valores negativos: modelo mais severo que os "
        "corretores humanos).", 15)

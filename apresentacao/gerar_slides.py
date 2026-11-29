@@ -273,7 +273,9 @@ figura("vies_por_competencia.png", 1.4 * cm, 2.4 * cm, 19 * cm)
 bullets([f"Nota total média: **{br(V['maritalk']['total']['media_prev'], 0)}** (MariTalk) × "
          f"**{br(V['maritalk']['total']['media_real'], 0)}** (humanos): {sinal(V['maritalk']['total']['vies'])} pontos.",
          f"Dá nota menor que a humana em **{pct(V['maritalk']['total']['frac_abaixo'])}** das redações.",
-         "Supervisionados quase sem viés médio, mas **regridem à média**: sobem as fracas, descem as excelentes."],
+         "Supervisionados com viés bem menor ("
+         + ", ".join(f"{NOME[mo].split(' ')[0]} {sinal(V[mo]['total']['vies'])}" for mo in reais if mo != "maritalk")
+         + "), mas **regridem à média**: sobem as fracas, descem as excelentes."],
         x=21 * cm, largura=11.5 * cm, estilo=sPeq)
 fala(I4, 1.0, "O LLM aplica a matriz ao pé da letra e não conhece a calibração dos corretores do corpus. Os "
      "supervisionados aprenderam a média e evitam os extremos.")

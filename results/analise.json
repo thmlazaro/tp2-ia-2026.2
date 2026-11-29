@@ -3,19 +3,22 @@
   "modelos": [
     "trivial",
     "tfidf",
+    "bertimbau",
     "maritalk"
   ],
   "desempenho": {
-    "melhor_qwk_medio": "tfidf",
-    "melhor_qwk_total": "tfidf",
-    "melhor_mae_medio": "tfidf",
-    "melhor_mae_total": "tfidf",
+    "melhor_qwk_medio": "bertimbau",
+    "melhor_qwk_total": "bertimbau",
+    "melhor_mae_medio": "bertimbau",
+    "melhor_mae_total": "bertimbau",
     "pior_competencia_qwk": {
       "tfidf": "c3",
+      "bertimbau": "c1",
       "maritalk": "c1"
     },
     "melhor_competencia_qwk": {
       "tfidf": "c4",
+      "bertimbau": "c4",
       "maritalk": "c2"
     },
     "qwk": {
@@ -36,6 +39,15 @@
         "c5": 0.5388,
         "média c1–c5": 0.5028,
         "total": 0.6229
+      },
+      "bertimbau": {
+        "c1": 0.558,
+        "c2": 0.5962,
+        "c3": 0.5734,
+        "c4": 0.6748,
+        "c5": 0.6342,
+        "média c1–c5": 0.6073,
+        "total": 0.7278
       },
       "maritalk": {
         "c1": 0.2044,
@@ -65,6 +77,15 @@
         "c5": 28.22,
         "média c1–c5": 21.93,
         "total": 94.05
+      },
+      "bertimbau": {
+        "c1": 14.94,
+        "c2": 20.59,
+        "c3": 20.55,
+        "c4": 21.6,
+        "c5": 28.06,
+        "média c1–c5": 21.15,
+        "total": 89.91
       },
       "maritalk": {
         "c1": 46.21,
@@ -98,6 +119,16 @@
         0.6613248403926055
       ]
     },
+    "bertimbau": {
+      "qwk_medio": [
+        0.5812565655776202,
+        0.6337988172348427
+      ],
+      "qwk_total": [
+        0.6978042263884225,
+        0.7584977189308606
+      ]
+    },
     "maritalk": {
       "qwk_medio": [
         0.3322247871220311,
@@ -114,11 +145,23 @@
       "qwk_medio": 0.0,
       "qwk_total": 0.0
     },
+    "trivial>bertimbau": {
+      "qwk_medio": 0.0,
+      "qwk_total": 0.0
+    },
     "trivial>maritalk": {
       "qwk_medio": 0.0,
       "qwk_total": 0.0
     },
+    "tfidf>bertimbau": {
+      "qwk_medio": 0.0,
+      "qwk_total": 0.0
+    },
     "tfidf>maritalk": {
+      "qwk_medio": 1.0,
+      "qwk_total": 1.0
+    },
+    "bertimbau>maritalk": {
       "qwk_medio": 1.0,
       "qwk_total": 1.0
     }
@@ -236,6 +279,62 @@
         "desvio_real": 178.75227287155118
       }
     },
+    "bertimbau": {
+      "c1": {
+        "media_real": 134.497461928934,
+        "media_prev": 131.00507614213197,
+        "vies": -3.4923857868020303,
+        "frac_abaixo": 0.22030456852791877,
+        "frac_acima": 0.12284263959390863,
+        "desvio_prev": 23.870947377055217,
+        "desvio_real": 32.19882723421718
+      },
+      "c2": {
+        "media_real": 134.0507614213198,
+        "media_prev": 128.81218274111674,
+        "vies": -5.238578680203045,
+        "frac_abaixo": 0.29949238578680204,
+        "frac_acima": 0.15736040609137056,
+        "desvio_prev": 30.741352373292386,
+        "desvio_real": 39.60087281836802
+      },
+      "c3": {
+        "media_real": 115.8984771573604,
+        "media_prev": 109.64467005076142,
+        "vies": -6.253807106598985,
+        "frac_abaixo": 0.3086294416243655,
+        "frac_acima": 0.1431472081218274,
+        "desvio_prev": 30.788678406288575,
+        "desvio_real": 38.012485215142654
+      },
+      "c4": {
+        "media_real": 136.04060913705584,
+        "media_prev": 129.86802030456852,
+        "vies": -6.1725888324873095,
+        "frac_abaixo": 0.3096446700507614,
+        "frac_acima": 0.14923857868020304,
+        "desvio_prev": 38.10664915732669,
+        "desvio_real": 45.48919258356866
+      },
+      "c5": {
+        "media_real": 116.8730964467005,
+        "media_prev": 108.62944162436548,
+        "vies": -8.243654822335026,
+        "frac_abaixo": 0.38883248730964465,
+        "frac_acima": 0.18375634517766498,
+        "desvio_prev": 39.31126757465487,
+        "desvio_real": 52.49824945838629
+      },
+      "total": {
+        "media_real": 637.3604060913706,
+        "media_prev": 607.9593908629441,
+        "vies": -29.401015228426395,
+        "frac_abaixo": 0.5725888324873096,
+        "frac_acima": 0.2720812182741117,
+        "desvio_prev": 147.73630091952577,
+        "desvio_real": 178.75227287155118
+      }
+    },
     "maritalk": {
       "c1": {
         "media_real": 134.497461928934,
@@ -328,6 +427,24 @@
       "800-1000": {
         "n": 233,
         "vies_total": -91.1587982832618
+      }
+    },
+    "bertimbau": {
+      "0-400": {
+        "n": 71,
+        "vies_total": 176.90140845070422
+      },
+      "400-600": {
+        "n": 263,
+        "vies_total": -2.129277566539924
+      },
+      "600-800": {
+        "n": 418,
+        "vies_total": -46.60287081339713
+      },
+      "800-1000": {
+        "n": 233,
+        "vies_total": -92.18884120171674
       }
     },
     "maritalk": {
@@ -504,6 +621,83 @@
         "inicio": "Infelizmente, no Brasil, na maioria dos lugares onde vamos notamos o alto nível da violência. Apesar de existir conflitos em solo brasileiro desde o início de nossa colonização, não podemos deixar de lutar por um país melhor e podemos conseguir através de um investimento melhor no sistema de educação.\nSegundo Immanuel Kant, o homem não é nada alem daquilo que a educação faz dele. Partindo desse pe"
       }
     ],
+    "bertimbau": [
+      {
+        "id": "essay_00079",
+        "tema": "O que podemos aprender com a prática esportiva?",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 160,
+          "c5": 160,
+          "total": 680
+        },
+        "erro_total": 680,
+        "n_tokens": 272,
+        "n_palavras": 221,
+        "n_paragrafos": 4,
+        "inicio": "A prática de esporte é uma recomendação que todos os especialistas da área de saúde passam para as pessoas, e revelam que os benefícios são de grande plenitude, tanto na parte física como social.\nA ONU, Organização das Nações Unidas, revelou que as pessoas praticam atividades esportivas, tendem a melhorar o condicionamento físico, como disposição no dia a dia, diminuição de chance de adquirir algu"
+      },
+      {
+        "id": "essay_00059",
+        "tema": "O que podemos aprender com a prática esportiva?",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 120,
+          "c5": 120,
+          "total": 600
+        },
+        "erro_total": 600,
+        "n_tokens": 219,
+        "n_palavras": 166,
+        "n_paragrafos": 5,
+        "inicio": "Olimpíadas: práticas de esportes em compentição, que ocorre de quatro em quatro anos, Período suficiente para Sabermos a importância do esporte em nossas vidas desde a infância até a velhices O esporte não e apenas um meio de ganhar dinheiro, e também meios de aderir a uma boa qualidade de vida.\nNa infância, o esporte tem como papel importante no desenvolvimento do crescimento físico e contribui t"
+      },
+      {
+        "id": "essay_00008",
+        "tema": "A terapia de reversão da orientação sexual",
+        "real": {
+          "c1": 0,
+          "c2": 0,
+          "c3": 0,
+          "c4": 0,
+          "c5": 0,
+          "total": 0
+        },
+        "previsto": {
+          "c1": 120,
+          "c2": 120,
+          "c3": 120,
+          "c4": 120,
+          "c5": 120,
+          "total": 600
+        },
+        "erro_total": 600,
+        "n_tokens": 451,
+        "n_palavras": 326,
+        "n_paragrafos": 5,
+        "inicio": "A homofobia vem aumentando diariamente, praticada por pessoas que dispõem de uma série de informações, opiniões, mas se recusam a aceitar o próximo, sobretudo se ele for julgado como “diferente” do que é acostumado se ver. Um dado alarmante, que necessita de atenção redobrada para que ao menos possamos sonhar com uma sociedade igualitária.\nEm 2017, até o mês de maio, 117 pessoas foram assassinadas"
+      }
+    ],
     "maritalk": [
       {
         "id": "essay_06417",
@@ -636,6 +830,22 @@
         "media_real_total": 744.5045045045046
       }
     },
+    "bertimbau": {
+      "<=512": {
+        "n": 874,
+        "mae_total": 92.44851258581235,
+        "mae_medio": 21.7116704805492,
+        "qwk_total": 0.7047524806410013,
+        "media_real_total": 623.7528604118993
+      },
+      ">512": {
+        "n": 111,
+        "mae_total": 69.90990990990991,
+        "mae_medio": 16.72072072072072,
+        "qwk_total": 0.7344478529811125,
+        "media_real_total": 744.5045045045046
+      }
+    },
     "maritalk": {
       "<=512": {
         "n": 874,
@@ -654,7 +864,9 @@
     }
   },
   "concordancia": {
-    "tfidf~maritalk": 0.37953895651348424
+    "tfidf~bertimbau": 0.7540803017679822,
+    "tfidf~maritalk": 0.37953895651348424,
+    "bertimbau~maritalk": 0.5567308186727838
   },
   "notas_zero": {
     "trivial": {
@@ -666,6 +878,12 @@
     "tfidf": {
       "n_real_zero": 9,
       "media_prevista_nos_zeros": 564.4444444444445,
+      "acertou_zero": 0,
+      "previu_zero_total": 0
+    },
+    "bertimbau": {
+      "n_real_zero": 9,
+      "media_prevista_nos_zeros": 453.3333333333333,
       "acertou_zero": 0,
       "previu_zero_total": 0
     },
@@ -739,6 +957,11 @@
       "tokens_saida": 433188,
       "custo_estimado_rs": 13.6265,
       "custo_por_redacao_rs": 0.013834010152284264
+    },
+    "bertimbau_treino": {
+      "duracao_treino_s": 619.0,
+      "gpu": "Tesla T4",
+      "melhor_qwk_medio_dev": 0.587297128061431
     }
   }
 }
