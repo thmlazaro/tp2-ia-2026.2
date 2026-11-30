@@ -98,7 +98,6 @@ Lá é descrito o processo de descompactação do zip na devida localidade da es
 | Baselines (Etapa 6) | `python src/baseline_tfidf.py` · `notebooks/04_baselines.ipynb` | `results/preds_{trivial,tfidf}.csv` |
 | Avaliação (Etapa 6) | `python src/avaliacao.py` | `results/tabela_final.{csv,md}`, `results/figuras/` |
 | Análise (Etapa 8) | `python src/analise.py` | `results/analise.{json,md}`, viés, maiores erros, truncamento |
-| Relatório e slides | `python relatorio/gerar_relatorio.py` · `python apresentacao/gerar_slides.py` | `relatorio/relatorio_tp2.pdf`, `apresentacao/apresentacao_tp2.pdf`, `apresentacao/roteiro.md` |
 
 - Os splits são os oficiais do Extended Essay-BR (procedimento dos autores, semente 230). As demais sementes são 42.
 - O conjunto de teste não foi usado para nenhuma escolha (hiperparâmetros e `alpha` foram escolhidos no dev).
@@ -121,8 +120,6 @@ src/         utils · dados · bertimbau · maritalk · baseline_tfidf · avalia
 app/         app.py (Streamlit)
 results/     previsões, tabela final, figuras, resumos de treino e custo
 tests/       testes automáticos (pytest)
-relatorio/   relatorio_tp2.pdf e o script que o gera
-apresentacao/ slides (PDF), roteiro de fala e o script que os gera
 ```
 
 ## 7. Custos da API (Maritaca, sabia-4)
