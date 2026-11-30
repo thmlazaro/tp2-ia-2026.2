@@ -55,14 +55,23 @@ Outra pasta pode ser usada com a variável de ambiente `BERTIMBAU_DIR`.
 
 ## 3. Chave da API Maritaca (só para o MariTalk)
 
-Crie o arquivo **`.env`** na raiz do repositório (modelo em `.env.example`):
+Nosso trabalho utilizou uma chave de API para rodar prompts de teste a fins de comparação usando o MARITACA.
+Para o projeto, foi gasto uma certa quantidade de créditos na plataforma (descrito no tópico #7).
+
+Para rodar o programa, não é necessário possuir uma api da maritca nem créditos na plataforma, porém, a opção de correção usando a maritaca não estará disponível ao rodar o programa.
+
+Caso esteja utilizando o programa de forma completa, é recomendado que possuia uma chave de api da maritaca no seu ambiente de instalação do repositório, e aqui estão as instruções:
+
+Crie o arquivo `.env` na raiz do repositório (modelo exemplo presente em `.env.example`):
 
 ```
 MARITACA_API_KEY=sua_chave_aqui
 ```
+Você pode acessar e criar uma chave de api no maritaca, confira o link oficial da plataforma:
 
-Alternativas: variável de ambiente `MARITACA_API_KEY` ou `.streamlit/secrets.toml` (modelo em `.streamlit/secrets.toml.example`).
-O `.env` e o `secrets.toml` estão no `.gitignore`: **nunca** coloque a chave no código. Sem a chave, o app continua funcionando com o BERTimbau.
+**https://plataforma.maritaca.ai/**
+
+Nós oferecemos todos os créditos do uso da plataforma.
 
 ## 4. Executar a aplicação
 
